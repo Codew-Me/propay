@@ -1,0 +1,53 @@
+===========================================
+HOW TO FIX YOUR .env FILE FOR GMAIL
+===========================================
+
+Your .env file has the MAIL_PASSWORD line incorrectly formatted.
+
+CURRENT (WRONG):
+MAIL_PASSWORD=MAIL_PASSWORD=oxefnquaecvtculg
+OR
+MAIL_PASSWORD="MAIL_PASSWORD=oxefnquaecvtculg"
+
+CORRECT FORMAT (Choose ONE):
+
+Option 1 - Without spaces (RECOMMENDED):
+MAIL_PASSWORD=oxefnquaecvtculg
+
+Option 2 - With spaces (use quotes):
+MAIL_PASSWORD="oxef nqua ecvt culg"
+
+===========================================
+COMPLETE MAIL SECTION FOR .env FILE:
+===========================================
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=roshell612pradeepa@gmail.com
+MAIL_PASSWORD=oxefnquaecvtculg
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS="roshell612pradeepa@gmail.com"
+MAIL_FROM_NAME="ProPay"
+
+===========================================
+STEPS TO FIX:
+===========================================
+
+1. Open C:\xampp\htdocs\pro\.env in a text editor
+2. Find the MAIL_PASSWORD line
+3. Make sure it says EXACTLY: MAIL_PASSWORD=oxefnquaecvtculg
+   (No quotes, no spaces, no extra text)
+4. Save the file
+5. Run: php artisan config:clear
+6. Test: php test-mail.php
+
+===========================================
+IMPORTANT NOTES:
+===========================================
+
+- The App Password should be exactly 16 characters
+- No spaces unless you use quotes around the whole value
+- Make sure there's only ONE MAIL_PASSWORD line
+- Check for any duplicate or commented lines
+
